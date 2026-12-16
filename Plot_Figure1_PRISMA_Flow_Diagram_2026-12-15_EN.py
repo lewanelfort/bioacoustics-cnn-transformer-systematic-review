@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""Figure 1 — PRISMA 2020 flow diagram (English), locked state of
-15 December 2026.
+"""Figure 1: PRISMA 2020 flow diagram, 15 December 2026.
 
-Reproducibility: run this script from the supplementary-package folder (or
-anywhere; paths are resolved relative to this file). It reads
-PRISMA_Flow_Diagram_Source_Data_2026-12-15_EN.csv in the same folder,
-asserts the flow arithmetic and the full-text exclusion reasons by wave
-(13 + 33 + 7 = 53) against that source data, and writes
-PRISMA_Flow_Diagram_2026-12-15_EN.png (300 dpi) and .pdf in the same
-folder. Requires Python 3 and matplotlib.
+Reads PRISMA_Flow_Diagram_Source_Data_2026-12-15_EN.csv next to this file,
+checks the flow sums against it, writes the PNG (300 dpi) and PDF here.
+Needs Python 3 and matplotlib.
 """
 import csv
 from pathlib import Path
@@ -28,7 +23,7 @@ def n_of(item):
     assert len(hits) == 1, (item, hits)
     return hits[0]
 
-# locked flow arithmetic, asserted against the source data
+# fail if the CSV drifts from the locked counts
 assert n_of("Records after deduplication") == 3748
 assert n_of("Records excluded at title/abstract stage") == 3047
 assert n_of("labelled irrelevant") + n_of(
@@ -61,7 +56,6 @@ WAVE_REASONS = {
     3: wave_reasons("exclusion_reasons_wave3", 7),
 }
 
-# ------------------------------------------------------------------- drawing
 plt.rcParams["font.family"] = "DejaVu Sans"
 fig, ax = plt.subplots(figsize=(13, 16.4))
 ax.set_xlim(0, 100)
@@ -69,10 +63,9 @@ ax.set_ylim(-9.5, 113.5)
 ax.axis("off")
 
 NAVY, PURPLE = "#1b4f72", "#6c3483"
-MAIN_X, MAIN_W = 11, 42          # database flow column
-SIDE_X, SIDE_W = 57, 42          # exclusion / other-methods column
+MAIN_X, MAIN_W = 11, 42
+SIDE_X, SIDE_W = 57, 42
 
-# phase bands
 for y0, y1, colour in [(94.9, 108, "#eef3f8"), (47.4, 94.9, "#f4f6f7"),
                        (12.5, 47.4, "#eef7f0")]:
     ax.add_patch(plt.Rectangle((0.5, y0), 99, y1 - y0, facecolor=colour,
@@ -171,7 +164,6 @@ for y_top, y_bot in [(95.7, 94.3), (85.5, 84.5), (75.7, 74.3),
                      (67.3, 65.5), (56.0, 54.2), (48.2, 46.4), (39.4, 37.6)]:
     arrow(MX, y_top, MX, y_bot)
 
-# other methods panel (visually separate, purple, dashed)
 box(SIDE_X, 85.9, SIDE_W, 16.8,
     "Citation chasing — Silva et al. (2025)",
     "Records identified (n = 1)\n"
@@ -184,7 +176,6 @@ box(SIDE_X, 85.9, SIDE_W, 16.8,
     face="#f4ecf7", edge=PURPLE, style=(0, (5, 3)), body_size=9.6,
     body_align="left")
 
-# screening exclusions
 box(SIDE_X, 69.3, SIDE_W, 12.8,
     "Records excluded at title/abstract\nstage (n = 3,047)",
     "labelled irrelevant: 1,672\n"
@@ -194,7 +185,7 @@ box(SIDE_X, 69.3, SIDE_W, 12.8,
     face="#fdedec", edge="#922b21")
 arrow(MAIN_X + MAIN_W, 89.9, SIDE_X, 80.5, colour="#922b21")
 
-# the 571 — prominent, amber, dashed: not assessed, not ineligible
+# 571 not assessed is not the same as ineligible, keep it visible
 box(SIDE_X, 56.0, SIDE_W, 9.5,
     "Active records NOT selected for\nfull-text assessment (n = 571)",
     "not assessed at full text; NOT ineligible\n"
@@ -202,14 +193,12 @@ box(SIDE_X, 56.0, SIDE_W, 9.5,
     face="#fef9e7", edge="#b7950b", style=(0, (5, 3)), body_size=9.4)
 arrow(MAIN_X + MAIN_W, 70.8, SIDE_X, 62.5, colour="#b7950b")
 
-# reports not retrieved
 box(SIDE_X, 48.2, SIDE_W, 6.0,
     "Reports not retrieved (n = 3)",
     "Wave 1: 1  ·  Wave 2: 2",
     face="#fdedec", edge="#922b21")
 arrow(MAIN_X + MAIN_W, 60.7, SIDE_X, 52.5, colour="#922b21")
 
-# full-text exclusions with reasons by wave, from the source data
 import textwrap
 def wrapped(prefix, reasons, width=50):
     return "\n".join(textwrap.wrap(prefix + reasons, width=width,
@@ -225,7 +214,6 @@ box(SIDE_X, 13.3, SIDE_W, 33.1,
     body_align="left")
 arrow(MAIN_X + MAIN_W, 51.2, SIDE_X, 44.5, colour="#922b21")
 
-# notes
 import textwrap as _tw
 _note_items = [
     "1. Identification counts before deduplication are not reconstructed here; "

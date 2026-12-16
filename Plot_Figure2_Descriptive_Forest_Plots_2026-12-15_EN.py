@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
-"""Figure 2 — descriptive forest plots (structured narrative synthesis,
-without pooling), English version, 15 December 2026.
+"""Figure 2: descriptive forest plots without pooling, 15 December 2026.
 
-Reproducibility: run this script from the supplementary-package folder (or
-anywhere; paths are resolved relative to this file). It reads
-Descriptive_Forest_Plots_Source_Data_2026-12-15_EN.csv in the same folder,
-asserts every plotted delta (Transformer minus CNN), the sensitivity deltas
-and the study-1383 confidence interval against that source data, and writes
-Descriptive_Forest_Plots_Without_Pooling_2026-12-15_EN.png (300 dpi) and
-.pdf in the same folder. Requires Python 3 and matplotlib.
+Reads Descriptive_Forest_Plots_Source_Data_2026-12-15_EN.csv next to this
+file, checks every delta and the 1383 interval against it, writes the PNG
+(300 dpi) and PDF here. Needs Python 3 and matplotlib.
 
-No pooled estimate or diamond is drawn: estimable-variance k is 0 of 7
-(mAP/cmAP) and 1 of 6 (macro-F1), below the prespecified pooling threshold.
+No pooled estimate: estimable-variance k is 0 of 7 (mAP/cmAP) and 1 of 6
+(macro-F1), below the prespecified threshold.
 """
 import csv, math, textwrap
 from pathlib import Path
@@ -32,7 +27,7 @@ assert len(prim) == 13 and set(sens_src) == {84, 1190, 1383}
 def fmt(v, dec=4):
     return f"{v:+.{dec}f}".replace("-", "−")
 
-# (pool, study label, cluster, arms, regime) — EN labels; arm values checked against CSV below
+# labels only, values are checked against the CSV below
 PANEL_A = [
     (84,   "84 · Schwinger et al. (2026)", "BirdSet",
      "BirdMAE ViT-L linear 0.2052  vs  ConvNeXtBS linear 0.3907",
