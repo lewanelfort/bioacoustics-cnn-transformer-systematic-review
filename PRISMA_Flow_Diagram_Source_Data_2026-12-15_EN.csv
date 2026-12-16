@@ -1,0 +1,40 @@
+section,item,n,detail,source
+databases,Records after deduplication,3748,starting point of flow,segunda-14-12-roteiro.md
+databases,Records entering title/abstract screening,3748,ASReview active learning + tail audit,segunda-14-12-roteiro.md
+databases,Records excluded at title/abstract stage,3047,1672 labelled irrelevant + 1375 saturation without labelling,segunda-14-12-roteiro.md
+databases,  labelled irrelevant,1672,,segunda-14-12-roteiro.md
+databases,  excluded by saturation stopping rule without labelling,1375,"tail audit 2/153 relevant; estimate ~18 potentially relevant, approx. 95% Wilson interval 5-64",segunda-14-12-roteiro.md; auditoria-cauda-153-2026-12-13.csv
+databases,Records judged relevant at title/abstract,701,3748-3047,segunda-14-12-roteiro.md
+databases,Duplicates removed in cleaning,2,,segunda-14-12-roteiro.md
+databases,Alternate versions removed in cleaning,4,,segunda-14-12-roteiro.md
+databases,Active records after cleaning,695,701-6,estratificacao-701-niveis-2026-12-13-v2.csv
+databases,Active records not selected for full-text assessment,571,not assessed; NOT classified ineligible,segunda-14-12-roteiro.md
+databases,Reports selected/sought for full-text assessment (prioritised waves),124,Wave 1: 39; Wave 2: 70; Wave 3: 15,elegibilidade-onda1-incertos-2026-12-13.csv; decisao-final-ondas2-3-aprovada-2026-12-13.csv
+databases,Reports not retrieved,3,Wave 1: 1; Wave 2: 2,elegibilidade-onda1-incertos-2026-12-13.csv; decisao-final-ondas2-3-aprovada-2026-12-13.csv
+databases,Reports assessed for eligibility,121,124-3,decisao-final-ondas2-3-aprovada-2026-12-13.xlsx (Resumo_PRISMA)
+databases,Reports excluded after full-text assessment,53,Wave 1: 13; Wave 2: 33; Wave 3: 7,elegibilidade-onda1-incertos-2026-12-13.csv; decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave1,no own experiment/metric,3,Excluído texto completo — sem experimento/métrica própria,elegibilidade-onda1-incertos-2026-12-13.csv
+exclusion_reasons_wave1,dataset/infrastructure without model evaluation,3,Excluído texto completo — dataset/infraestrutura sem avaliação de modelo,elegibilidade-onda1-incertos-2026-12-13.csv
+exclusion_reasons_wave1,not taxon/species classification,3,Excluído texto completo — fora de classificação de táxon/espécie,elegibilidade-onda1-incertos-2026-12-13.csv
+exclusion_reasons_wave1,outside acoustic PAM / no auditable split,2,Excluído texto completo — fora de PAM acústico / sem split auditável,elegibilidade-onda1-incertos-2026-12-13.csv
+exclusion_reasons_wave1,outside geographic/wildlife scope,2,Excluído texto completo — fora do escopo geográfico/silvestre,elegibilidade-onda1-incertos-2026-12-13.csv
+exclusion_reasons_wave2,no pure Transformer arm evaluated,21,"Sem braço Transformer puro avaliado (CNN×CNN, arquitetura única ou SSM/híbrido)",decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave2,competition/leaderboard without a rerun paired comparison and/or macro-AUC only,6,Competição/leaderboard sem comparação pareada reexecutada e/ou só macro-AUC,decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave2,review/mapping without own comparable experiment,2,Revisão/mapeamento sem experimento próprio comparável,decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave2,ineligible metric (AUC/accuracy only; no paired macro-F1/mAP),2,"Métrica inelegível para pooling (só AUC/acurácia, sem F1 macro/mAP pareado)",decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave2,no rerun CNN arm (no CNN vs Transformer pair),2,Sem braço CNN reexecutado (sem par CNN vs Transformer),decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave3,outside PAM/wildlife taxonomic-biophony scope,3,Fora do escopo PAM/biofonia taxonômica silvestre,decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave3,ineligible metric (AUC/accuracy only; no paired macro-F1/mAP),2,"Métrica inelegível para pooling (só AUC/acurácia, sem F1 macro/mAP pareado)",decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave3,"CNN comparator from literature only, not rerun on the same split",1,"Comparador CNN×Transformer só via literatura, sem reexecução demonstrada no mesmo split (régua dura); no máximo narrativo/contexto",decisao-final-ondas2-3-aprovada-2026-12-13.csv
+exclusion_reasons_wave3,no pure Transformer arm evaluated,1,"Sem braço Transformer puro avaliado (CNN×CNN, arquitetura única ou SSM/híbrido)",decisao-final-ondas2-3-aprovada-2026-12-13.csv
+databases,Studies included in the review,68,121-53; all via databases,decisao-final-ondas2-3-aprovada-2026-12-13.xlsx (Resumo_PRISMA)
+synthesis,Level 1 (Neotropical field PAM) included,23,"1 direct paired contrast (Ferreira et al., k=1); 22 narrative",segunda-14-12-roteiro.md
+synthesis,Level 2 (global wildlife PAM) included,7,all narrative,segunda-14-12-roteiro.md
+synthesis,Level 3 (benchmarks/datasets/foundation models) included,38,13 direct contrasts; 25 narrative,segunda-14-12-roteiro.md
+synthesis,"Level 3 direct contrasts, mAP/cmAP eligible k",7,variance-estimable k=0; no pooling,segunda-14-12-roteiro.md
+synthesis,"Level 3 direct contrasts, macro-F1 eligible k",6,variance-estimable k=1; no pooling,segunda-14-12-roteiro.md
+synthesis,Total direct paired contrasts,14,Ferreira (Level 1) + 13 Level-3,segunda-14-12-roteiro.md
+other_methods,Citation chasing records identified (Silva et al. 2025),1,,citation-chasing-onda1-2026-12-13.csv
+other_methods,Citation chasing reports retrieved and assessed,1,,citation-chasing-onda1-2026-12-13.csv
+other_methods,Citation chasing reports excluded,1,no Transformer/head-to-head comparator; within-species environment classification outside target; no field PAM,citation-chasing-onda1-2026-12-13.csv
+other_methods,Studies included via other methods,0,,citation-chasing-onda1-2026-12-13.csv
