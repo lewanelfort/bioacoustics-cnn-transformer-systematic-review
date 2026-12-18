@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Figure 1: PRISMA 2020 flow diagram, 15 December 2026.
+"""Figure 1: PRISMA 2020 flow diagram (English), locked state of
+15 December 2026; subtitle harmonised to the manuscript scope in
+package v1.1 (18 December 2026), counts unchanged.
 
-Reads PRISMA_Flow_Diagram_Source_Data_2026-12-15_EN.csv next to this file,
-checks the flow sums against it, writes the PNG (300 dpi) and PDF here.
-Needs Python 3 and matplotlib.
+Reproducibility: run this script from the supplementary-package folder (or
+anywhere; paths are resolved relative to this file). It reads
+PRISMA_Flow_Diagram_Source_Data_2026-12-15_EN.csv in the same folder,
+asserts the flow arithmetic and the full-text exclusion reasons by wave
+(13 + 33 + 7 = 53) against that source data, and writes
+PRISMA_Flow_Diagram_2026-12-15_EN.png (300 dpi) and .pdf in the same
+folder. Requires Python 3 and matplotlib.
 """
 import csv
 from pathlib import Path
@@ -23,7 +29,7 @@ def n_of(item):
     assert len(hits) == 1, (item, hits)
     return hits[0]
 
-# fail if the CSV drifts from the locked counts
+# locked flow arithmetic, asserted against the source data
 assert n_of("Records after deduplication") == 3748
 assert n_of("Records excluded at title/abstract stage") == 3047
 assert n_of("labelled irrelevant") + n_of(
@@ -56,6 +62,7 @@ WAVE_REASONS = {
     3: wave_reasons("exclusion_reasons_wave3", 7),
 }
 
+# ------------------------------------------------------------------- drawing
 plt.rcParams["font.family"] = "DejaVu Sans"
 fig, ax = plt.subplots(figsize=(13, 16.4))
 ax.set_xlim(0, 100)
@@ -63,9 +70,10 @@ ax.set_ylim(-9.5, 113.5)
 ax.axis("off")
 
 NAVY, PURPLE = "#1b4f72", "#6c3483"
-MAIN_X, MAIN_W = 11, 42
-SIDE_X, SIDE_W = 57, 42
+MAIN_X, MAIN_W = 11, 42          # database flow column
+SIDE_X, SIDE_W = 57, 42          # exclusion / other-methods column
 
+# phase bands
 for y0, y1, colour in [(94.9, 108, "#eef3f8"), (47.4, 94.9, "#f4f6f7"),
                        (12.5, 47.4, "#eef7f0")]:
     ax.add_patch(plt.Rectangle((0.5, y0), 99, y1 - y0, facecolor=colour,
@@ -76,8 +84,8 @@ for y, label in [(101.5, "IDENTIFICATION"), (72, "SCREENING"), (33, "INCLUDED")]
 
 ax.text(50, 111.8, "PRISMA 2020 flow diagram", ha="center", va="center",
         fontsize=18, fontweight="bold", color=NAVY)
-ax.text(50, 109.4, "Systematic review of CNN- and Transformer-based bioacoustic "
-                   "systems — 15 December 2026",
+ax.text(50, 109.4, "CNNs versus audio Transformers for biophony in Amazonian and "
+                   "Neotropical PAM: flow locked 15 December 2026 (package v1.1)",
         ha="center", va="center", fontsize=11.5, color="#2c3e50")
 
 def box(x, y, w, h, title, body="", face="white", edge=NAVY, style="-",
@@ -147,25 +155,27 @@ box(MAIN_X, 39.4, MAIN_W, 7.0,
     face="#d5f5e3", edge="#1e8449")
 box(MAIN_X, 13.3, MAIN_W, 24.3,
     "Included studies by evidence level\nand synthesis route (n = 68)",
-    "Level 1 — Neotropical field PAM: 23\n"
+    "Level 1: Neotropical field PAM: 23\n"
     "   1 direct paired contrast (Ferreira et al., k = 1);\n"
-    "   22 narrative\n"
-    "Level 2 — global wildlife PAM: 7, all narrative\n"
-    "Level 3 — benchmarks / datasets /\n"
+    "   1 paired, no eligible metric;\n"
+    "   21 other narrative studies\n"
+    "Level 2: global wildlife PAM: 7, all narrative\n"
+    "Level 3: benchmarks / datasets /\n"
     "   foundation models: 38\n"
-    "   13 direct contrasts — mAP/cmAP eligible k = 7\n"
+    "   13 direct contrasts: mAP/cmAP eligible k = 7\n"
     "   (variance-estimable k = 0); macro-F1 k = 6\n"
     "   (variance-estimable k = 1); 25 narrative\n"
     "Total direct paired contrasts: 14\n"
     "(Ferreira + 13 Level-3). No pooling.",
-    face="#eafaf1", edge="#1e8449", body_size=9.4, body_align="left")
+    face="#eafaf1", edge="#1e8449", body_size=9.1, body_align="left")
 
 for y_top, y_bot in [(95.7, 94.3), (85.5, 84.5), (75.7, 74.3),
                      (67.3, 65.5), (56.0, 54.2), (48.2, 46.4), (39.4, 37.6)]:
     arrow(MX, y_top, MX, y_bot)
 
+# other methods panel (visually separate, purple, dashed)
 box(SIDE_X, 85.9, SIDE_W, 16.8,
-    "Citation chasing — Silva et al. (2025)",
+    "Citation chasing: Silva et al. (2025)",
     "Records identified (n = 1)\n"
     "Reports retrieved and assessed (n = 1)\n"
     "Reports excluded (n = 1):\n"
@@ -176,6 +186,7 @@ box(SIDE_X, 85.9, SIDE_W, 16.8,
     face="#f4ecf7", edge=PURPLE, style=(0, (5, 3)), body_size=9.6,
     body_align="left")
 
+# screening exclusions
 box(SIDE_X, 69.3, SIDE_W, 12.8,
     "Records excluded at title/abstract\nstage (n = 3,047)",
     "labelled irrelevant: 1,672\n"
@@ -185,7 +196,7 @@ box(SIDE_X, 69.3, SIDE_W, 12.8,
     face="#fdedec", edge="#922b21")
 arrow(MAIN_X + MAIN_W, 89.9, SIDE_X, 80.5, colour="#922b21")
 
-# 571 not assessed is not the same as ineligible, keep it visible
+# the 571: prominent, amber, dashed: not assessed, not ineligible
 box(SIDE_X, 56.0, SIDE_W, 9.5,
     "Active records NOT selected for\nfull-text assessment (n = 571)",
     "not assessed at full text; NOT ineligible\n"
@@ -193,12 +204,14 @@ box(SIDE_X, 56.0, SIDE_W, 9.5,
     face="#fef9e7", edge="#b7950b", style=(0, (5, 3)), body_size=9.4)
 arrow(MAIN_X + MAIN_W, 70.8, SIDE_X, 62.5, colour="#b7950b")
 
+# reports not retrieved
 box(SIDE_X, 48.2, SIDE_W, 6.0,
     "Reports not retrieved (n = 3)",
     "Wave 1: 1  ·  Wave 2: 2",
     face="#fdedec", edge="#922b21")
 arrow(MAIN_X + MAIN_W, 60.7, SIDE_X, 52.5, colour="#922b21")
 
+# full-text exclusions with reasons by wave, from the source data
 import textwrap
 def wrapped(prefix, reasons, width=50):
     return "\n".join(textwrap.wrap(prefix + reasons, width=width,
@@ -214,6 +227,7 @@ box(SIDE_X, 13.3, SIDE_W, 33.1,
     body_align="left")
 arrow(MAIN_X + MAIN_W, 51.2, SIDE_X, 44.5, colour="#922b21")
 
+# notes
 import textwrap as _tw
 _note_items = [
     "1. Identification counts before deduplication are not reconstructed here; "
@@ -222,10 +236,10 @@ _note_items = [
     "in prioritised waves (by evidence level and likelihood of a direct comparison) "
     "and 121 were assessed; the remaining 571 were not assessed at full text and "
     "were not classified as ineligible. The synthesis therefore describes the "
-    "prioritised, assessed subset — not an exhaustive mapping of all identified literature.",
+    "prioritised, assessed subset, not an exhaustive mapping of all identified literature.",
     "3. Screening tail: the random tail audit found 2 relevant records among 153; "
     "applying that proportion to the 1,375 unlabelled records gives \u2248 18 potentially "
-    "relevant records (approximate 95% Wilson interval: 5\u201364). Potentially relevant "
+    "relevant records (approximate 95% Wilson interval: 5 to 64). Potentially relevant "
     "at screening does not mean necessarily eligible as head-to-head studies.",
     "4. No pooling: variance-estimable k was 0 for mAP/cmAP and 1 for macro-F1, so "
     "both strata were synthesised narratively (structured narrative synthesis, "

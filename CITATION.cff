@@ -7,9 +7,9 @@ authors:
     given-names: "Lewan Reymond de Morais"
     orcid: "https://orcid.org/0009-0006-9445-9024"
     affiliation: "Independent Researcher, Macapá, AP, Brazil"
-version: "1.0"
-date-released: "2026-12-15"
-doi: "10.5281/zenodo.25259706"
+version: "1.1"
+date-released: "2026-12-18"
+doi: "10.5281/zenodo.25395197"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/lewanelfort/bioacoustics-cnn-transformer-systematic-review"
 keywords:
@@ -21,11 +21,11 @@ keywords:
   - audio transformers
   - Amazon
   - Neotropics
-abstract: "Supplementary code and source data for a PRISMA 2020 systematic review comparing CNN based systems with Audio Transformer based systems for biophony classification and detection in passive acoustic monitoring. The citable version is the Zenodo deposit, DOI 10.5281/zenodo.25259706. The protocol is registered on OSF, DOI 10.17605/OSF.IO/FC52A."
+abstract: "Supplementary code and source data for a PRISMA 2020 systematic review comparing CNN based systems with Audio Transformer based systems for biophony classification and detection in passive acoustic monitoring. The citable version is the Zenodo deposit, DOI 10.5281/zenodo.25395197. The protocol is registered on OSF, DOI 10.17605/OSF.IO/FC52A."
 references:
   - type: dataset
-    title: "Supplementary package v1.0 on Zenodo"
-    doi: "10.5281/zenodo.25259706"
+    title: "Supplementary package v1.1 on Zenodo"
+    doi: "10.5281/zenodo.25395197"
   - type: generic
     title: "Systematic review protocol on OSF"
     doi: "10.17605/OSF.IO/FC52A"

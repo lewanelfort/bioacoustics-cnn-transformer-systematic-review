@@ -1,26 +1,28 @@
-# PT→EN dictionary — bioacoustics systematic review OSF package (15 Dec 2026)
+# PT→EN dictionary — bioacoustics systematic review supplementary package (15 Dec 2026; editorial alignment 18 Dec 2026)
 
-Generated from exactly the same translation maps used to build the EN workbooks (`gerar_pacote_osf_en.py`). Long free-text cells (extraction uncertainties/alerts, risk-of-bias justifications and overall notes, decision-log records), article titles, author names, DOIs and file names are kept verbatim in Portuguese by design. Numbers, `pool_index`, row counts and sheet dimensions are identical to the PT originals. NR = not reported. Δ = Transformer minus CNN.
+This dictionary records the translation maps used to build the EN workbooks, aligned on 18 December 2026 to the current package (including `References_68`). Where 18 December editorial cleanup superseded a 15 December translated cell, the current EN workbook is authoritative and this dictionary is the historical map. In particular, historical entries that call a sensitivity reading or tie-break mandatory, prespecified or pre-specified are superseded in the current workbooks by wording that the reading or hierarchy was fixed before synthesis, during extraction and adjudication rather than in the registered protocol; the pooling rule is the rule registered in the protocol. Risk-of-bias justifications, overall descriptive notes, the risk-of-bias log and the full-extraction decision log were translated into English on 18 December 2026, preserving judgements, numbers and meaning. Other long free-text cells (for example extraction uncertainties/alerts not covered by that translation), article titles, author names, DOIs and file names are kept verbatim in Portuguese by design, except short confirmation-source, unresolved-reason and note cells in `References_68`, translated in v1.1 with internal paths removed. Numbers, `pool_index`, row counts and sheet dimensions are unchanged. NR = not reported. Δ = Transformer minus CNN. Exception: AVES is a model name (AVES-bio/AVES-core, BirdAVES) and is never translated as 'birds'; 'birds' is used only for the taxon. Likewise São in place names (São Paulo, São Bernardo do Campo) is not translated. References_68 confirmation_source entries were rewritten row by row in package v1.1 from the evidence in each row; they are not dictionary translations and are not listed as Full_text_translated entries.
 
-## Sheets (13 entries)
+## Sheets (15 entries)
 
 | Portuguese (original sheet) | English (EN sheet) | Workbook |
 |---|---|---|
-| Instrucoes | Instructions |  |
-| Lote1_mAP_cmAP | Batch1_mAP_cmAP |  |
-| Secundarios | Secondary_contrasts |  |
-| Log_decisoes | Decision_log |  |
-| Lote2_mAP_cmAP | Batch2_mAP_cmAP |  |
-| Lote2_macroF1 | Batch2_macroF1 |  |
-| Resumo_k | k_summary |  |
-| RoB_14 | RoB_14 |  |
-| Resumo_dominios | Domain_summary |  |
-| Log | Log |  |
-| Resumo | Summary |  |
-| Caracteristicas_68 | Characteristics_68 |  |
-| Dicionario_NR | NR_dictionary |  |
+| Instrucoes | Instructions | Full_Extraction |
+| Lote1_mAP_cmAP | Batch1_mAP_cmAP | Full_Extraction |
+| Secundarios | Secondary_contrasts | Full_Extraction |
+| Log_decisoes | Decision_log | Full_Extraction |
+| Lote2_mAP_cmAP | Batch2_mAP_cmAP | Full_Extraction |
+| Lote2_macroF1 | Batch2_macroF1 | Full_Extraction |
+| Resumo_k | k_summary | Full_Extraction |
+| Instrucoes | Instructions | Risk_of_Bias |
+| RoB_14 | RoB_14 | Risk_of_Bias |
+| Resumo_dominios | Domain_summary | Risk_of_Bias |
+| Log | Log | Risk_of_Bias |
+| Resumo | Summary | Characteristics_68 |
+| Caracteristicas_68 | Characteristics_68 | Characteristics_68 |
+| Dicionario_NR | NR_dictionary | Characteristics_68 |
+| Referencias_68 | References_68 | Characteristics_68 |
 
-## Columns (86 entries)
+## Columns (99 entries)
 
 | Portuguese (original header) | English (EN header) |
 |---|---|
@@ -110,8 +112,21 @@ Generated from exactly the same translation maps used to build the EN workbooks 
 | var_delta_r07 | var_delta_r07 |
 | veiculo_doi_preprint | venue_doi_preprint |
 | Δ | Δ |
+| autores_completos | full_authors |
+| ano_versao_lida | year_version_read |
+| ano_publicacao_se_diferente | publication_year_if_different |
+| ano_final | final_year |
+| venue | venue |
+| doi | doi |
+| outro_id | other_id |
+| status_versao_lida | status_version_read |
+| status_atual | current_status |
+| fonte_confirmacao | confirmation_source |
+| confianca | confidence |
+| motivo_nao_resolvido | unresolved_reason |
+| observacao | note |
 
-## Categories (39 entries)
+## Categories (15 December 2026 map, historical where superseded in v1.1) (51 entries)
 
 | Portuguese (original value) | English (EN value) |
 |---|---|
@@ -150,12 +165,24 @@ Generated from exactly the same translation maps used to build the EN workbooks 
 | Não calculada | Not calculated |
 | Piloto integrado | Pilot integrated |
 | Reclassificado N3 narrativo, fora do pooling, adjudicação 15 dez 2026 | Reclassified to narrative N3, outside pooling, adjudication 15 Dec 2026 |
-| Reclassificado narrativo adjudicação Gen/Lewan 15 dez 2026 | Reclassified to narrative, Gen/Lewan adjudication 15 Dec 2026 |
+| Reclassificado narrativo adjudicação do autor após checagem Gemini (Google) 15 dez 2026 | Reclassified to narrative, author adjudication after Gemini (Google) check 15 Dec 2026 |
 | Xeno-canto Europa | Xeno-canto Europe |
 | ver observações | see notes |
 | ver piloto | see pilot |
+| publicado | published |
+| publicado (cópia de repositório) | published (repository copy) |
+| publicado (cópia HAL do artigo) | published (HAL copy of the article) |
+| preprint | preprint |
+| manuscrito | manuscript |
+| manuscrito (versão anterior) | manuscript (previous version) |
+| manuscrito (HAL) | manuscript (HAL) |
+| manuscrito aceito | accepted manuscript |
+| tese | thesis |
+| dissertação | dissertation |
+| alta | high |
+| média | medium |
 
-## Terms_phrases (716 entries)
+## Terms_phrases (716 entries; 15 December 2026 map, historical where superseded in v1.1)
 
 | Portuguese term/phrase | English term/phrase |
 |---|---|
@@ -236,7 +263,7 @@ Generated from exactly the same translation maps used to build the EN workbooks 
 | avaliado | evaluated |
 | avaliação | evaluation |
 | ave | bird |
-| aves | birds |
+| aves | birds (taxon only; not the AVES model) |
 | baixa | low |
 | baixo | low |
 | baixo processamento | low compute |
@@ -806,7 +833,7 @@ Generated from exactly the same translation maps used to build the EN workbooks 
 | supervisão | supervision |
 | supervisão de linguagem humana | human language supervision |
 | suporte | support |
-| são | are |
+| são | are (not São in place names) |
 | síntese | synthesis |
 | sítio | site |
 | sítios | sites |
@@ -876,7 +903,7 @@ Generated from exactly the same translation maps used to build the EN workbooks 
 | única | single |
 | único | single |
 
-## Full_text_translated (169 entries)
+## Full_text_translated (169 entries; 15 December 2026 map, historical where superseded in v1.1)
 
 | Portuguese (original cell, verbatim) | English (EN cell) |
 |---|---|
@@ -886,7 +913,7 @@ Generated from exactly the same translation maps used to build the EN workbooks 
 |   N3 contraste direto mAP/cmAP |   N3 direct contrast mAP/cmAP |
 |   N3 contraste direto macro-F1 |   N3 direct contrast macro-F1 |
 |   N3 narrativos (incl. 1114 e 3690 reclassificados pós-extração) |   N3 narrative (incl. 1114 and 3690 reclassified post-extraction) |
-| 1114 (AVES) e 3690 (BioME): H2H mAP na decisão de 13 dez, reclassificados para N3 narrativo pós-extração em 15 dez (baselines CNN importados do BEANS, não reexecutados). Valores na tabela são descritivos. Na extração completa o 3690 ainda consta 'pendente adjudicação' — destino aqui segue a adjudicação informada em 15 dez. | 1114 (AVES) and 3690 (BioME): H2H mAP in the 13 Dec decision, reclassified to narrative N3 post-extraction on 15 Dec (CNN baselines imported from BEANS, not re-run). Values in the table are descriptive. In the full extraction 3690 still appears as 'adjudication pending' — the destination here follows the adjudication reported on 15 Dec. |
+| 1114 (AVES) e 3690 (BioME): H2H mAP na decisão de 13 dez, reclassificados para N3 narrativo pós-extração em 15 dez (baselines CNN importados do BEANS, não reexecutados). Valores na tabela são descritivos. Na extração completa o 3690 ainda consta 'pendente adjudicação' — destino aqui segue a adjudicação informada em 15 dez. | 1114 (AVES) and 3690 (BioME): H2H mAP in the 13 Dec decision, reclassified to narrative N3 post-extraction on 15 Dec (CNN baselines imported from BEANS, not re-run). Values in the table are descriptive; the 3690 adjudication is resolved and recorded in the full-extraction decision log (15 Dec 2026). |
 | 1114 adjudicação | 1114 adjudication |
 | 1114 e 3690 são narrativos fora do pooling (baselines importados/proveniência) e não recebem julgamento nesta tabela; ver Log. | 1114 and 3690 are narrative, outside pooling (imported baselines/provenance), and receive no judgement in this table; see Log. |
 | 1114 proveniência | 1114 provenance |
@@ -942,13 +969,13 @@ Generated from exactly the same translation maps used to build the EN workbooks 
 | Estudos | Studies |
 | Estudos com ≥1 Alto | Studies with ≥1 High |
 | Excluído via lateral aprovado 15 dez 2026; seleção fechada; contagens 68/N1 23/k1 intactas. Ver Log_decisoes. | Excluded via the approved lateral (citation-chasing) route on 15 Dec 2026; selection closed; counts 68 / N1 23 / k=1 intact. See Decision_log. |
-| Extracao_Completa_Revisao_Bioacustica_2026-12-15.xlsx (lida inteira), Ficha_Extracao_Piloto_2026-12-13.xlsx (Ferreira/1090) e PDFs em textos-completos/ onda1/2/3 para lacunas centrais; página/tabela na coluna Fonte de cada linha. | Extracao_Completa_Revisao_Bioacustica_2026-12-15.xlsx (read in full; EN: Full_Extraction_Bioacoustics_Review_2026-12-15_EN.xlsx), Ficha_Extracao_Piloto_2026-12-13.xlsx (Ferreira/1090) and PDFs in textos-completos/ onda1/2/3 for central gaps; page/table in the Source column of each row. |
+| Extracao_Completa_Revisao_Bioacustica_2026-12-15.xlsx (lida inteira), Ficha_Extracao_Piloto_2026-12-13.xlsx (Ferreira/1090) e PDFs em full-text PDFs by wave (not deposited) para lacunas centrais; página/tabela na coluna Fonte de cada linha. | Extracao_Completa_Revisao_Bioacustica_2026-12-15.xlsx (read in full; EN: Full_Extraction_Bioacoustics_Review_2026-12-15_EN.xlsx), Ficha_Extracao_Piloto_2026-12-13.xlsx (Ferreira/1090) and PDFs in full-text PDFs by wave (not deposited) for central gaps; page/table in the Source column of each row. |
 | Extração completa dos 15 estudos originais elegíveis aos estratos quantitativos concluída em 15 dez 2026 (lotes 1 e 2, piloto 1090 integrado). Após adjudicações de 1114 e 3690, restam 13 estudos N3 de contraste direto (7 mAP/cmAP e 6 macro-F1), mais Ferreira et al. no N1, totalizando 14 pareados. Sem estimativa combinada: ambos os estratos fecham como narrativa estruturada com forest plot descritivo, sem pooling de variância inversa, porque o k com variância estimável é menor que 5 (mAP/cmAP 0; macro-F1 1, só 1383). | Full extraction of the 15 original studies eligible for the quantitative strata, completed on 15 Dec 2026 (batches 1 and 2, pilot 1090 integrated). After adjudications of 1114 and 3690, 13 N3 direct-contrast studies remain (7 mAP/cmAP and 6 macro-F1), plus Ferreira et al. at N1, totalling 14 paired contrasts. No pooled estimate: both strata close as a structured narrative synthesis with a descriptive forest plot, without inverse-variance pooling, because the k with estimable variance is below 5 (mAP/cmAP 0; macro-F1 1, 1383 only). |
 | Ferreira (pool 1) é o único H2H N1 (k=1, narrativa estruturada sem pooling); pool 21 é o caso pareado N1 sem métrica elegível; demais 21 N1 são narrativos. | Ferreira (pool 1) is the only N1 H2H (k=1, structured narrative without pooling); pool 21 is the N1 paired case without an eligible metric; the other 21 N1 studies are narrative. |
 | Ferreira (pool 1, N1) + mAP/cmAP N3: 84, 295, 1039, 1090, 1251, 1336, 1577 + macro-F1 N3: 1099, 1190, 1383, 1504, 1572, 1659. Total 14 linhas, um contraste primário por estudo, conforme extração de 2026-12-15. | Ferreira (pool 1, N1) + N3 mAP/cmAP: 84, 295, 1039, 1090, 1251, 1336, 1577 + N3 macro-F1: 1099, 1190, 1383, 1504, 1572, 1659. Total 14 rows, one primary contrast per study, per the 2026-12-15 extraction. |
 | Fontes | Sources |
 | Fontes lidas | Sources read |
-| Fontes: elegibilidade-onda1-incertos, elegibilidade-onda2-* (incertos blocos 1–3 e sim), elegibilidade-onda3-sim, elegibilidade-manuais-5, decisao-final-ondas2-3-aprovada, estratificacao-701-niveis-v2, Extracao_Completa_Revisao_Bioacustica_2026-12-15, Ficha_Extracao_Piloto (Ferreira) — todos em ~/workspace/revisao-sistematica/, coluna 'fonte do registro' por linha. | Sources: elegibilidade-onda1-incertos, elegibilidade-onda2-* (uncertain blocks 1–3 and yes), elegibilidade-onda3-sim, elegibilidade-manuais-5, decisao-final-ondas2-3-aprovada, estratificacao-701-niveis-v2, Extracao_Completa_Revisao_Bioacustica_2026-12-15, Ficha_Extracao_Piloto (Ferreira) — all in ~/workspace/revisao-sistematica/, 'record source' column per row. |
+| Fontes: elegibilidade-onda1-incertos, elegibilidade-onda2-* (incertos blocos 1–3 e sim), elegibilidade-onda3-sim, elegibilidade-manuais-5, decisao-final-ondas2-3-aprovada, estratificacao-701-niveis-v2, Extracao_Completa_Revisao_Bioacustica_2026-12-15, Ficha_Extracao_Piloto (Ferreira) — logs internos do projeto, não depositados; coluna 'fonte do registro' por linha. | Sources: elegibilidade-onda1-incertos, elegibilidade-onda2-* (uncertain blocks 1–3 and yes), elegibilidade-onda3-sim, elegibilidade-manuais-5, decisao-final-ondas2-3-aprovada, estratificacao-701-niveis-v2, Extracao_Completa_Revisao_Bioacustica_2026-12-15, Ficha_Extracao_Piloto (Ferreira) — internal project logs, not deposited; 'record source' column per row. |
 | Fora da tabela principal | Outside the main table |
 | Grupo/espécies alvo descritos nas fichas | Target group/species described in the forms |
 | Identificador do registro no pool deduplicado | Record identifier in the deduplicated pool |
@@ -978,7 +1005,7 @@ Generated from exactly the same translation maps used to build the EN workbooks 
 | Nenhum Baixo: múltiplos modelos/tarefas sem protocolo prévio e dispersão ausente são a norma; Alto onde o relato é só figura ou a escolha do braço inverte o sinal. | No Low: multiple models/tasks without a prior protocol and absent dispersion are the norm; High where reporting is figure-only or the arm choice reverses the sign. |
 | Nenhum campo foi completado de fora das tabelas-fonte: autor ausente em titulo_curto/extração = NR (não buscado em PDF/web nesta frente); local de benchmark sem geografia nas tabelas = NR. | No field was completed from outside the source tables: author absent from titulo_curto/extraction = NR (not searched in PDFs/web in this workstream); benchmark location without geography in the tables = NR. |
 | Nome NR quando a ficha não nomeia o dataset | Name NR when the form does not name the dataset |
-| Nomes de arquivo em ~/workspace/revisao-sistematica/; aba da extração entre colchetes quando aplicável | File names in ~/workspace/revisao-sistematica/; extraction sheet in brackets when applicable |
+| Nomes de arquivo dos logs internos do projeto (não depositados); aba da extração entre colchetes quando aplicável | Generic record descriptions with dates (eligibility form, level stratification table, pilot extraction form where applicable); internal project log file names are not deposited and are not listed [v1.1 cleanup supersedes the 15 December wording in the Portuguese column] |
 | Notas de reconciliação | Reconciliation notes |
 | Não calculada nos dois estratos. Síntese final: narrativa estruturada com forest plot descritivo, sem pooling de variância inversa, porque o k com variância estimável é menor que 5 nos dois estratos. | Not calculated in either stratum. Final synthesis: structured narrative synthesis with a descriptive forest plot, without inverse-variance pooling, because the k with estimable variance is below 5 in both strata. |
 | Não reportado / não extraído nas tabelas-fonte desta frente | Not reported / not extracted in this workstream's source tables |

@@ -8,9 +8,9 @@ Supplementary code and source data for a PRISMA 2020 systematic review comparing
 ## Status and citable versions
 
 - **Protocol:** registered on OSF, DOI [10.17605/OSF.IO/FC52A](https://doi.org/10.17605/OSF.IO/FC52A)
-- **Supplementary package v1.0 (citable version):** Zenodo, DOI [10.5281/zenodo.25259706](https://doi.org/10.5281/zenodo.25259706), CC BY 4.0
-- **OSF project:** [osf.io/vbrx4](https://osf.io/vbrx4)
-- **Preprint:** submitted to EcoEvoRxiv on 15 December 2026, submission #16726, under consideration at the time of this README. The preprint DOI will be added here when it is issued.
+- **Supplementary package v1.1 (citable version):** Zenodo, DOI [10.5281/zenodo.25395197](https://doi.org/10.5281/zenodo.25395197), CC BY 4.0. Concept DOI for all versions: [10.5281/zenodo.25259705](https://doi.org/10.5281/zenodo.25259705). Version 1.1 (18 December 2026) is an editorial update aligned to the revised manuscript; data, counts and conclusions are unchanged from version 1.0.
+- **OSF project:** [osf.io/vbrx4](https://osf.io/vbrx4), mirrored with the v1.1 package
+- **Preprint:** submitted to EcoEvoRxiv on 15 December 2026, submission #16726. A revised version with full references in the main manuscript was uploaded on 18 December 2026 and is pending moderation approval. The preprint DOI will be added here when it is issued.
 - **This repository:** a readable mirror of the code and text source data. It is not the version of record. Cite the Zenodo DOI above.
 
 ## What the review found
